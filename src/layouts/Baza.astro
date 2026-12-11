@@ -1,0 +1,35 @@
+---
+// Szkielet każdej strony: <head>, font, style, motyw kolorystyczny marki.
+import '@fontsource-variable/source-sans-3';
+import '../styles/global.css';
+import { SITE, type Marka } from '../config/site';
+
+interface Props {
+  tytul: string;
+  opis?: string;
+  /** Motyw kolorów: mediacje (granat/ochra), technika (grafit/bursztyn), neutralna (strona główna) */
+  marka?: Marka | 'neutralna';
+}
+
+const { tytul, opis, marka = 'neutralna' } = Astro.props;
+const favicon = marka === 'neutralna' ? '/favicon.svg' : `/favicon-${marka}.svg`;
+const kanoniczny = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tytul}</title>
+    {opis && <meta name="description" content={opis} />}
+    <link rel="canonical" href={kanoniczny} />
+    <link rel="icon" type="image/svg+xml" href={favicon} />
+    {SITE.wersjaRobocza && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body data-marka={marka}>
+    {SITE.wersjaRobocza && <div class="pasek-roboczy">Wersja robocza – część danych i treści jest zastępcza</div>}
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,34 @@
+---
+// Stopka: dane rejestrowe firmy (wymagane), kontakt, linki.
+import { SITE, telHref, type Marka } from '../config/site';
+
+interface Props {
+  /** Na stronie marki: e-mail marki i link do strony głównej */
+  marka?: Marka;
+}
+
+const { marka } = Astro.props;
+const email = marka ? SITE.marki[marka].email : SITE.emailOgolny;
+const rok = new Date().getFullYear();
+---
+
+<footer class="stopka">
+  <div class="kontener stopka-siatka">
+    <div>
+      <p class="stopka-firma">{SITE.firma.nazwa}</p>
+      <p>{SITE.adres.ulica}, {SITE.adres.kodMiasto}</p>
+      <p>NIP: {SITE.firma.nip}</p>
+    </div>
+    <div>
+      <p><a href={telHref(SITE.telefon)}>{SITE.telefon}</a></p>
+      <p><a href={`mailto:${email}`}>{email}</a></p>
+    </div>
+    <div>
+      <p><a href="/polityka-prywatnosci/">Polityka prywatności</a></p>
+      {marka && <p><a href="/">Strona główna</a></p>}
+    </div>
+  </div>
+  <div class="kontener">
+    <p class="stopka-rok">© {rok} {SITE.osoba.imieNazwisko}</p>
+  </div>
+</footer>

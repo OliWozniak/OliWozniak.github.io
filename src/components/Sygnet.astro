@@ -1,0 +1,32 @@
+---
+// Sygnety marek – te same kształty co na wizytówkach (repo `wizytówka`).
+// Kolory biorą się z CSS (zmienne --glowny / --akcent), więc działają na jasnym i ciemnym tle.
+import type { Marka } from '../config/site';
+
+interface Props {
+  marka: Marka;
+  /** Wysokość, np. "2.5rem" */
+  rozmiar?: string;
+  /** true = wersja na ciemne tło (białe linie) */
+  ciemny?: boolean;
+}
+
+const { marka, rozmiar = '2.5rem', ciemny = false } = Astro.props;
+---
+
+{
+  marka === 'mediacje' ? (
+    <svg class:list={['sygnet', { 'sygnet-ciemny': ciemny }]} style={`height:${rozmiar}`} viewBox="5.6 7.3 11.4 7.4" aria-hidden="true">
+      <path class="sygnet-akcent" d="M11.3 8.18 A3.4 3.4 0 0 1 11.3 13.82 A3.4 3.4 0 0 1 11.3 8.18 Z" />
+      <circle class="sygnet-linia" cx="9.4" cy="11" r="3.4" />
+      <circle class="sygnet-linia" cx="13.2" cy="11" r="3.4" />
+    </svg>
+  ) : (
+    <svg class:list={['sygnet', { 'sygnet-ciemny': ciemny }]} style={`height:${rozmiar}`} viewBox="5.6 7.3 11.8 7.4" aria-hidden="true">
+      <circle class="sygnet-linia" cx="9.4" cy="11" r="3.4" />
+      <path class="sygnet-fala" d="M6 11 C7.2 7.6 8.4 7.6 9.4 11 C10.4 14.4 11.6 14.4 12.8 11" />
+      <line class="sygnet-linia" x1="12.8" y1="11" x2="15.3" y2="11" />
+      <circle class="sygnet-akcent" cx="16.2" cy="11" r="0.9" />
+    </svg>
+  )
+}

@@ -1,0 +1,107 @@
+---
+// Jedna sekcja strony. Wygląd zależy od pola `uklad` w pliku .md:
+//   start   – duży baner na górze (tytuł + tekst + przyciski kontaktu)
+//   tekst   – zwykły tekst z pliku .md
+//   karty   – siatka kart z listy `elementy`
+//   kroki   – ponumerowane kroki z listy `elementy`
+//   faq     – rozwijane pytania i odpowiedzi z listy `elementy`
+//   kontakt – telefon, e-mail, obszar działania + tekst z pliku .md
+import type { CollectionEntry } from 'astro:content';
+import Sygnet from './Sygnet.astro';
+import { SITE, telHref, type Marka } from '../config/site';
+
+interface Props {
+  marka: Marka;
+  kotwica: string;
+  dane: CollectionEntry<Marka>['data'];
+}
+
+const { marka, kotwica, dane } = Astro.props;
+const { uklad, tytul, elementy } = dane;
+const m = SITE.marki[marka];
+
+// Ile kolumn kart: do 4 elementów – wszystkie w jednym rzędzie; 6, 9… – po 3; 8 – po 4.
+const n = elementy.length;
+const kolumny = n <= 4 ? Math.max(n, 1) : n % 3 === 0 ? 3 : n % 4 === 0 ? 4 : 3;
+---
+
+{
+  uklad === 'start' ? (
+    <section id={kotwica} class="start">
+      <div class="kontener">
+        <Sygnet marka={marka} rozmiar="3rem" ciemny />
+        <h1>{tytul}</h1>
+        <div class="start-tekst">
+          <slot />
+        </div>
+        <div class="przyciski">
+          <a class="przycisk" href={telHref(SITE.telefon)}>
+            Zadzwoń: {SITE.telefon}
+          </a>
+          <a class="przycisk przycisk-obrys" href={`mailto:${m.email}`}>
+            Napisz: {m.email}
+          </a>
+        </div>
+      </div>
+    </section>
+  ) : (
+    <section id={kotwica} class:list={['sekcja', `uklad-${uklad}`]}>
+      <div class="kontener">
+        <h2>{tytul}</h2>
+
+        {uklad === 'kontakt' && (
+          <div class="kontakt-dane">
+            <a class="kontakt-telefon" href={telHref(SITE.telefon)}>
+              {SITE.telefon}
+            </a>
+            <a class="kontakt-email" href={`mailto:${m.email}`}>
+              {m.email}
+            </a>
+            <p class="kontakt-meta">{m.obszar}</p>
+            <p class="kontakt-meta">
+              {SITE.adres.ulica}, {SITE.adres.kodMiasto}
+            </p>
+          </div>
+        )}
+
+        <div class="tresc">
+          <slot />
+        </div>
+
+        {uklad === 'karty' && (
+          <ul class="karty" style={`--kolumny: ${kolumny}`}>
+            {elementy.map((e) => (
+              <li>
+                <h3>{e.tytul}</h3>
+                <p>{e.opis}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {uklad === 'kroki' && (
+          <ol class="kroki">
+            {elementy.map((e, i) => (
+              <li>
+                <span class="kroki-nr">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{e.tytul}</h3>
+                <p>{e.opis}</p>
+              </li>
+            ))}
+          </ol>
+        )}
+
+        {uklad === 'faq' && (
+          <div class="faq">
+            {elementy.map((e) => (
+              <details>
+                <summary>{e.tytul}</summary>
+                <p>{e.opis}</p>
+              </details>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,39 @@
+---
+import Sygnet from './Sygnet.astro';
+import { SITE, telHref, type Marka } from '../config/site';
+
+interface Props {
+  marka: Marka;
+  /** Pozycje menu – budowane automatycznie z sekcji, które mają pole `menu` */
+  menu: { etykieta: string; href: string }[];
+}
+
+const { marka, menu } = Astro.props;
+const m = SITE.marki[marka];
+---
+
+<header class="naglowek">
+  <div class="kontener naglowek-wiersz">
+    <a class="marka" href={`/${marka}/`}>
+      <Sygnet marka={marka} />
+      <span class="marka-tekst">
+        <span class="marka-osoba">{SITE.osoba.tytul} {SITE.osoba.imieNazwisko}</span>
+        <span class="marka-rola">{m.rola}</span>
+      </span>
+    </a>
+    <a class="przycisk przycisk-maly" href={telHref(SITE.telefon)}>{SITE.telefon}</a>
+  </div>
+  {
+    menu.length > 0 && (
+      <nav class="menu" aria-label="Sekcje strony">
+        <ul class="kontener">
+          {menu.map((p) => (
+            <li>
+              <a href={p.href}>{p.etykieta}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
+</header>

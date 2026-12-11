@@ -1,0 +1,48 @@
+---
+// Cała strona jednej marki (/mediacje/ albo /technika/), złożona z sekcji
+// zapisanych w src/content/<marka>/*.md – w kolejności pola `kolejnosc`.
+import { getCollection, render } from 'astro:content';
+import Baza from '../layouts/Baza.astro';
+import Naglowek from './Naglowek.astro';
+import Stopka from './Stopka.astro';
+import Sekcja from './Sekcja.astro';
+import { SITE, type Marka } from '../config/site';
+
+interface Props {
+  marka: Marka;
+}
+
+const { marka } = Astro.props;
+const m = SITE.marki[marka];
+
+const wpisy = (await getCollection(marka))
+  .filter((w) => !w.data.ukryj)
+  .sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
+
+const sekcje = await Promise.all(
+  wpisy.map(async (w) => ({
+    dane: w.data,
+    // kotwica z pola `kotwica` albo z nazwy pliku bez numeru: „50-koszty” → „koszty”
+    kotwica: w.data.kotwica ?? w.id.replace(/^\d+-/, ''),
+    Tresc: (await render(w)).Content,
+  })),
+);
+
+const menu = sekcje
+  .filter((s) => s.dane.menu)
+  .map((s) => ({ etykieta: s.dane.menu as string, href: `#${s.kotwica}` }));
+---
+
+<Baza marka={marka} tytul={m.tytulStrony} opis={m.opisStrony}>
+  <Naglowek marka={marka} menu={menu} />
+  <main>
+    {
+      sekcje.map(({ dane, kotwica, Tresc }) => (
+        <Sekcja marka={marka} kotwica={kotwica} dane={dane}>
+          <Tresc />
+        </Sekcja>
+      ))
+    }
+  </main>
+  <Stopka marka={marka} />
+</Baza>

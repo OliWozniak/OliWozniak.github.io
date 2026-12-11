@@ -1,5 +1,18 @@
-node_modules/
+# wynik budowania
 dist/
+# typy generowane przez Astro
 .astro/
+
+# zależności (instaluje je `npm install`)
+node_modules/
+
+# logi
+npm-debug.log*
+
+# zmienne środowiskowe / sekrety
 .env
 .env.*
+
+# edytory / system
+.DS_Store
+.idea/

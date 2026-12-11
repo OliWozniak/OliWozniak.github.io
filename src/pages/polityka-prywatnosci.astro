@@ -1,0 +1,50 @@
+---
+// [ROBOCZE] Szkic polityki prywatności – do weryfikacji przed startem strony.
+// Strona nie ma formularzy, cookies ani statystyk. Jeśli to się zmieni – zaktualizować.
+import Baza from '../layouts/Baza.astro';
+import Stopka from '../components/Stopka.astro';
+import { SITE } from '../config/site';
+---
+
+<Baza tytul="Polityka prywatności">
+  <main class="artykul">
+    <div class="kontener">
+      <h1>Polityka prywatności</h1>
+      <p class="uwaga-robocza">[ROBOCZE] Szkic – do weryfikacji przed publikacją.</p>
+
+      <h2>Administrator danych</h2>
+      <p>
+        Administratorem danych osobowych jest {SITE.firma.nazwa}, {SITE.adres.ulica},
+        {SITE.adres.kodMiasto}, NIP: {SITE.firma.nip}. Kontakt:
+        <a href={`mailto:${SITE.emailOgolny}`}>{SITE.emailOgolny}</a>, tel. {SITE.telefon}.
+      </p>
+
+      <h2>Jakie dane i po co</h2>
+      <p>
+        Strona nie zawiera formularzy. Jeśli skontaktujesz się telefonicznie lub mailowo,
+        przetwarzamy podane przez Ciebie dane (np. imię, nazwisko, telefon, e-mail, treść
+        wiadomości) wyłącznie w celu odpowiedzi i ewentualnego przygotowania lub wykonania
+        usługi (art. 6 ust. 1 lit. b i f RODO).
+      </p>
+
+      <h2>Pliki cookies i statystyki</h2>
+      <p>Strona nie używa plików cookies ani narzędzi analitycznych.</p>
+
+      <h2>Hosting</h2>
+      <p>
+        Strona jest udostępniana przez GitHub Pages (GitHub, Inc.). Podczas wyświetlania strony
+        serwer może zapisywać techniczne dane połączenia (np. adres IP) w celach bezpieczeństwa –
+        zgodnie z polityką prywatności GitHub.
+      </p>
+
+      <h2>Twoje prawa</h2>
+      <p>
+        Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia
+        przetwarzania, sprzeciwu oraz wniesienia skargi do Prezesa Urzędu Ochrony Danych
+        Osobowych. Dane przechowujemy nie dłużej, niż jest to potrzebne do celów, w których
+        zostały zebrane, lub wymagają tego przepisy.
+      </p>
+    </div>
+  </main>
+  <Stopka />
+</Baza>

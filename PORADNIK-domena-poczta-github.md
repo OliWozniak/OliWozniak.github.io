@@ -169,7 +169,12 @@ Drobną zmianę zrobisz nawet z telefonu: github.com → repozytorium → plik �
 1. **Konto GitHub** (Twoje). Włącz **2FA**.
 2. **Repozytorium:** np. `strona-wozniak`, **publiczne**. GitHub Pages za darmo działa tylko z publicznymi repozytoriami.
    > Kod i teksty strony są wtedy widoczne dla każdego. To normalne, bo to te same treści co na stronie. **Nigdy nie wrzucaj tam prywatnych rzeczy**: skanów certyfikatów, folderu `Prototypy`, haseł, notatek rodzinnych. Dlatego repozytorium strony to **tylko folder `strona/`**, a nie cały folder rodzinny. Pozostałe foldery (`research/`, `wizytówka/`, `Prototypy/`) mają własne lokalne repozytoria i nie trafiają na GitHuba.
-3. **Projekt Astro:** przygotuję go razem z plikiem `.github/workflows/deploy.yml`, czyli instrukcją dla GitHub Actions („zbuduj stronę i opublikuj na Pages”). Wersje narzędzi skopiujemy z aktualnej dokumentacji Astro.
+3. **Projekt Astro jest gotowy** w tym folderze, razem z plikiem `.github/workflows/deploy.yml`. To instrukcja dla GitHub Actions: „zbuduj stronę i opublikuj na Pages”, zgodna z dokumentacją Astro z grudnia 2026. Jak uruchomić podgląd lokalnie: [README.md](README.md).
+   Wysłanie repozytorium na GitHuba (raz): na github.com utwórz **puste** repozytorium (bez README), a potem w folderze `strona/`:
+   ```bash
+   git remote add origin https://github.com/TWÓJLOGIN/NAZWA-REPO.git
+   git push -u origin main
+   ```
 4. W repozytorium na GitHubie: **Settings → Pages → Source: GitHub Actions**.
 
 ### 6.3 Weryfikacja domeny na GitHubie (zabezpieczenie)

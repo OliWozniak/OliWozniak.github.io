@@ -1,0 +1,44 @@
+// Definicja „kolekcji” treści. Każdy plik .md w src/content/mediacje/
+// i src/content/technika/ to JEDNA SEKCJA strony danej marki.
+// Opis pól i przykłady: README.md → „Jak edytować treści”.
+// Jeśli w pliku .md będzie błąd (np. literówka w nazwie pola),
+// `npm run dev` / `npm run build` pokaże dokładnie, w którym pliku.
+
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const sekcja = z.object({
+  /** Nagłówek sekcji (w sekcji „start” – duży tytuł strony) */
+  tytul: z.string(),
+  /** Kolejność na stronie – rosnąco (10, 20, 30… zostawia miejsce na wstawki) */
+  kolejnosc: z.number(),
+  /** Wygląd sekcji */
+  uklad: z.enum(['start', 'tekst', 'karty', 'kroki', 'faq', 'kontakt']),
+  /** Jeśli podane – sekcja pojawia się w menu pod tą nazwą */
+  menu: z.string().optional(),
+  /** Końcówka adresu, np. „koszty” → domena.pl/mediacje/#koszty (domyślnie z nazwy pliku) */
+  kotwica: z.string().optional(),
+  /** true = sekcja schowana (szkic, jeszcze niegotowa) */
+  ukryj: z.boolean().default(false),
+  /** Elementy dla układów „karty”, „kroki”, „faq” (w FAQ: tytul = pytanie, opis = odpowiedź) */
+  elementy: z
+    .array(
+      z.object({
+        tytul: z.string(),
+        opis: z.string(),
+      }),
+    )
+    .default([]),
+});
+
+export const collections = {
+  mediacje: defineCollection({
+    loader: glob({ pattern: '*.md', base: './src/content/mediacje' }),
+    schema: sekcja,
+  }),
+  technika: defineCollection({
+    loader: glob({ pattern: '*.md', base: './src/content/technika' }),
+    schema: sekcja,
+  }),
+};

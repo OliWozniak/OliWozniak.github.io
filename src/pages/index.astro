@@ -1,0 +1,34 @@
+---
+// Strona główna = „rozdroże”: tylko nazwisko i dwa wejścia. Bez wspólnej treści.
+import Baza from '../layouts/Baza.astro';
+import Sygnet from '../components/Sygnet.astro';
+import Stopka from '../components/Stopka.astro';
+import { SITE } from '../config/site';
+
+const { mediacje, technika } = SITE.marki;
+const osoba = `${SITE.osoba.tytul} ${SITE.osoba.imieNazwisko}`;
+---
+
+<Baza tytul={osoba} opis={`${osoba} – mediacje oraz automatyka, energetyka i OZE.`}>
+  <main class="rozdroze">
+    <div class="kontener">
+      <h1>{osoba}</h1>
+      <p class="rozdroze-lead">W czym mogę pomóc?</p>
+      <div class="drzwi">
+        <a class="drzwi-kafel" data-marka="mediacje" href="/mediacje/">
+          <Sygnet marka="mediacje" rozmiar="3.25rem" />
+          <span class="drzwi-rola">{mediacje.rola}</span>
+          <span class="drzwi-opis">{mediacje.opis}</span>
+          <span class="drzwi-dalej">Przejdź do mediacji →</span>
+        </a>
+        <a class="drzwi-kafel" data-marka="technika" href="/technika/">
+          <Sygnet marka="technika" rozmiar="3.25rem" />
+          <span class="drzwi-rola">{technika.rola}</span>
+          <span class="drzwi-opis">{technika.opis}</span>
+          <span class="drzwi-dalej">Przejdź do oferty technicznej →</span>
+        </a>
+      </div>
+    </div>
+  </main>
+  <Stopka />
+</Baza>

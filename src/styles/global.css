@@ -1,0 +1,522 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Style całej strony.
+   Kolory marek są na górze (zmienne CSS) – te same co na wizytówkach.
+   <body data-marka="mediacje|technika|neutralna"> wybiera zestaw kolorów.
+   ───────────────────────────────────────────────────────────────────────── */
+
+:root,
+[data-marka='neutralna'],
+[data-marka='mediacje'] {
+  --glowny: #1f2a44;          /* granat */
+  --akcent: #b8893e;          /* ochra – elementy graficzne */
+  --akcent-tekst: #8f6a2e;    /* ciemniejsza ochra – gdy akcent jest tekstem na białym */
+  --akcent-na-ciemnym: #d9b26f;
+  --szary: #5b6475;
+  --tlo-alt: #f7f5f0;
+}
+
+[data-marka='technika'] {
+  --glowny: #2b2f33;          /* grafit */
+  --akcent: #f2a900;          /* bursztyn – TYLKO grafika, nie drobny tekst na białym */
+  --akcent-tekst: #2b2f33;
+  --akcent-na-ciemnym: #f2a900;
+  --szary: #5e6469;
+  --tlo-alt: #f4f5f6;
+}
+
+:root {
+  --font: 'Source Sans 3 Variable', 'Source Sans 3', system-ui, sans-serif;
+  --tekst: #1d2330;
+  --tlo: #ffffff;
+  --linia: #e3e6eb;
+  --max: 70rem;
+  --promien: 0.5rem;
+}
+
+/* ── Podstawy ─────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--tekst);
+  background: var(--tlo);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5em;
+  line-height: 1.2;
+  color: var(--glowny);
+  font-weight: 650;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.25rem); }
+h3 { font-size: 1.2rem; }
+
+p { margin: 0 0 1em; }
+a { color: inherit; }
+img { max-width: 100%; height: auto; }
+
+:focus-visible {
+  outline: 3px solid var(--akcent);
+  outline-offset: 2px;
+}
+
+.kontener {
+  width: min(100% - 2.5rem, var(--max));
+  margin-inline: auto;
+}
+
+.pasek-roboczy {
+  padding: 0.35rem 1rem;
+  background: #fff3cd;
+  border-bottom: 1px solid #f0d78a;
+  color: #5c4400;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* ── Przyciski ────────────────────────────────────────────────────────── */
+
+.przycisk {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.8rem 1.3rem;
+  border: 2px solid transparent;
+  border-radius: var(--promien);
+  background: var(--glowny);
+  color: #fff;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.przycisk:hover { filter: brightness(1.1); }
+
+.przycisk-maly {
+  padding: 0.5rem 0.9rem;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+[data-marka='technika'] .przycisk-maly {
+  background: var(--akcent);
+  color: var(--glowny);
+}
+
+/* ── Nagłówek ─────────────────────────────────────────────────────────── */
+
+.naglowek {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgb(255 255 255 / 0.96);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--linia);
+}
+
+.naglowek-wiersz {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.75rem;
+}
+
+.marka {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.marka-tekst {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.marka-osoba {
+  color: var(--glowny);
+  font-weight: 700;
+}
+
+.marka-rola {
+  color: var(--szary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.menu ul {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0 auto;
+  padding: 0 0 0.6rem;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.menu a {
+  padding-block: 0.25rem;
+  border-bottom: 2px solid transparent;
+  color: var(--szary);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.menu a:hover {
+  border-color: var(--akcent);
+  color: var(--glowny);
+}
+
+/* ── Sygnet ───────────────────────────────────────────────────────────── */
+
+.sygnet {
+  display: block;
+  width: auto;
+  overflow: visible;
+  flex: none;
+}
+
+.sygnet-linia {
+  fill: none;
+  stroke: var(--glowny);
+  stroke-width: 0.5;
+}
+
+.sygnet-akcent { fill: var(--akcent); }
+
+.sygnet-fala {
+  fill: none;
+  stroke: var(--akcent);
+  stroke-width: 0.65;
+  stroke-linecap: round;
+}
+
+.sygnet-ciemny .sygnet-linia { stroke: #fff; }
+.sygnet-ciemny .sygnet-akcent { fill: var(--akcent-na-ciemnym); }
+
+/* ── Sekcja „start” (baner) ───────────────────────────────────────────── */
+
+.start {
+  padding-block: clamp(3rem, 8vw, 6rem);
+  background: var(--glowny);
+  color: #fff;
+  scroll-margin-top: 7rem;
+}
+
+.start .sygnet { margin-bottom: 1.5rem; }
+
+.start h1 {
+  max-width: 22ch;
+  color: #fff;
+}
+
+.start h1::after {
+  content: '';
+  display: block;
+  width: 4rem;
+  height: 4px;
+  margin-top: 1.25rem;
+  background: var(--akcent-na-ciemnym);
+}
+
+.start-tekst {
+  max-width: 40rem;
+  color: rgb(255 255 255 / 0.85);
+  font-size: 1.25rem;
+}
+
+.przyciski {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.start .przycisk {
+  background: var(--akcent-na-ciemnym);
+  color: var(--glowny);
+}
+
+.start .przycisk-obrys {
+  border-color: rgb(255 255 255 / 0.5);
+  background: transparent;
+  color: #fff;
+}
+
+/* ── Sekcje ───────────────────────────────────────────────────────────── */
+
+.sekcja {
+  padding-block: clamp(3rem, 7vw, 5rem);
+  scroll-margin-top: 7rem;
+}
+
+.sekcja:nth-of-type(odd) { background: var(--tlo-alt); }
+
+.sekcja h2::after {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-top: 0.6rem;
+  background: var(--akcent);
+}
+
+.tresc { max-width: 44rem; }
+.tresc > :last-child { margin-bottom: 0; }
+.tresc ul { padding-left: 1.2rem; }
+.tresc li + li { margin-top: 0.4rem; }
+
+/* karty – liczbę kolumn (--kolumny) dobiera Sekcja.astro: 4 elementy → 4, 6 → 3 itd. */
+.karty {
+  display: grid;
+  grid-template-columns: repeat(var(--kolumny, 3), minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 60rem) {
+  .karty { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 40rem) {
+  .karty { grid-template-columns: 1fr; }
+}
+
+.karty li {
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--linia);
+  border-left: 4px solid var(--akcent);
+  border-radius: var(--promien);
+  background: var(--tlo);
+}
+
+.karty p,
+.kroki p {
+  margin: 0;
+  color: var(--szary);
+  font-size: 1.05rem;
+}
+
+/* kroki */
+.kroki {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kroki li {
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--linia);
+  border-radius: var(--promien);
+  background: var(--tlo);
+}
+
+.kroki-nr {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: var(--akcent-tekst);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.kroki-nr::after {
+  content: '';
+  display: block;
+  width: 1.5rem;
+  height: 3px;
+  margin-top: 0.5rem;
+  background: var(--akcent);
+}
+
+/* faq */
+.faq {
+  max-width: 48rem;
+  margin-top: 1.5rem;
+}
+
+.faq details {
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--linia);
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--glowny);
+  font-weight: 650;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker { display: none; }
+
+.faq summary::after {
+  content: '+';
+  color: var(--akcent-tekst);
+  font-weight: 700;
+}
+
+.faq details[open] summary::after { content: '–'; }
+
+.faq details p {
+  margin: 0.75rem 0 0;
+  color: var(--szary);
+}
+
+/* kontakt */
+.kontakt-dane {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+  margin: 1.5rem 0;
+}
+
+.kontakt-telefon {
+  color: var(--glowny);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.kontakt-email {
+  color: var(--glowny);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.kontakt-meta {
+  margin: 0;
+  color: var(--szary);
+}
+
+/* ── Stopka ───────────────────────────────────────────────────────────── */
+
+.stopka {
+  padding-block: 2.5rem 1.5rem;
+  background: var(--glowny);
+  color: rgb(255 255 255 / 0.8);
+  font-size: 1rem;
+}
+
+.stopka a { color: #fff; }
+.stopka p { margin: 0 0 0.3rem; }
+
+.stopka-siatka {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.5rem;
+}
+
+.stopka-firma {
+  color: #fff;
+  font-weight: 650;
+}
+
+.stopka .stopka-rok {
+  margin-top: 2rem;
+  font-size: 0.875rem;
+  opacity: 0.7;
+}
+
+/* ── Strona główna („rozdroże”) ───────────────────────────────────────── */
+
+.rozdroze {
+  min-height: 70vh;
+  padding-block: clamp(3rem, 10vw, 7rem);
+}
+
+.rozdroze-lead {
+  color: var(--szary);
+  font-size: 1.35rem;
+}
+
+.drzwi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.drzwi-kafel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 2rem;
+  border: 1px solid var(--linia);
+  border-top: 5px solid var(--akcent);
+  border-radius: var(--promien);
+  background: var(--tlo);
+  text-decoration: none;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.drzwi-kafel .sygnet { align-self: flex-start; }
+
+.drzwi-kafel:hover {
+  box-shadow: 0 10px 30px rgb(20 30 50 / 0.12);
+  transform: translateY(-2px);
+}
+
+.drzwi-rola {
+  margin-top: 0.5rem;
+  color: var(--glowny);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.drzwi-opis { color: var(--szary); }
+
+.drzwi-dalej {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  color: var(--glowny);
+  font-weight: 650;
+}
+
+/* ── Zwykłe podstrony (polityka prywatności, 404) ─────────────────────── */
+
+.artykul { padding-block: 3rem 4rem; }
+.artykul .kontener { max-width: 46rem; }
+.artykul h2 { margin-top: 2rem; font-size: 1.4rem; }
+
+.uwaga-robocza {
+  padding: 0.5rem 0.75rem;
+  background: #fff3cd;
+  color: #5c4400;
+}
+
+/* ── Dostępność ───────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .drzwi-kafel { transition: none; }
+}
