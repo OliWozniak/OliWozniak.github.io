@@ -9,15 +9,16 @@ interface Props {
 
 const { marka } = Astro.props;
 const email = marka ? SITE.marki[marka].email : SITE.emailOgolny;
+const osoba = `${SITE.osoba.tytul} ${SITE.osoba.imieNazwisko}`;
 const rok = new Date().getFullYear();
 ---
 
 <footer class="stopka">
   <div class="kontener stopka-siatka">
     <div>
-      <p class="stopka-firma">{SITE.firma.nazwa}</p>
+      <p class="stopka-firma">{SITE.firma.nazwa || osoba}</p>
       <p>{SITE.adres.ulica}, {SITE.adres.kodMiasto}</p>
-      <p>NIP: {SITE.firma.nip}</p>
+      {SITE.firma.nip && <p>NIP: {SITE.firma.nip}</p>}
     </div>
     <div>
       <p><a href={telHref(SITE.telefon)}>{SITE.telefon}</a></p>

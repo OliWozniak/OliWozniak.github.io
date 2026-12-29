@@ -1,6 +1,7 @@
 ---
 tytul: Dlaczego mediacja
 kolejnosc: 20
+ukryj: true # mediacje na razie jako wizytówka
 uklad: karty
 menu: Dlaczego mediacja
 elementy:

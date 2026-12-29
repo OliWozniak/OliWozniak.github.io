@@ -1,6 +1,7 @@
 ---
 tytul: Najczęstsze pytania
 kolejnosc: 70
+ukryj: true # mediacje na razie jako wizytówka
 uklad: faq
 menu: FAQ
 elementy:

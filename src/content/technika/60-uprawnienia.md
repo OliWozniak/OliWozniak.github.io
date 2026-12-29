@@ -1,11 +1,10 @@
 ---
-tytul: Uprawnienia i doświadczenie
+tytul: Doświadczenie
 kolejnosc: 60
 uklad: tekst
-menu: Uprawnienia
+menu: Doświadczenie
+# DO UZUPEŁNIENIA po potwierdzeniu: SEP (grupa, zakres), UDT, certyfikaty, lata pracy
 ---
 
-- [ROBOCZE: uprawnienia SEP – grupa i zakres, np. E i D do 1 kV]
-- [ROBOCZE: certyfikat UDT – np. instalator OZE]
-- [ROBOCZE: lata pracy jako mistrz utrzymania ruchu w zakładzie koksowniczym]
 - Wykształcenie inżynierskie
+- Wieloletnia praca jako mistrz utrzymania ruchu w zakładzie koksowniczym

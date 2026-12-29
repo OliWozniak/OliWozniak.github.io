@@ -11,6 +11,8 @@ elementy:
     opis: Zasilanie rezerwowe z automatycznym przełączaniem – tam, gdzie brak prądu oznacza straty.
   - tytul: Automatyka i sterowanie
     opis: Szafy sterownicze, modernizacja układów sterowania, automatyzacja istniejących instalacji.
+  - tytul: Ogrzewanie (CO)
+    opis: Instalacje centralnego ogrzewania w domach – dobór, wykonanie i sterowanie.
   - tytul: Monitoring, pomiary, sensoryka
     opis: Zdalny podgląd pracy instalacji, czujniki, alarmy i pomiary – zanim usterka stanie się awarią.
 ---

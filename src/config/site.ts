@@ -9,8 +9,8 @@ export const SITE = {
   // a wyszukiwarki dostają informację, żeby strony nie indeksować.
   wersjaRobocza: true,
 
-  // [ROBOCZE] docelowy adres – ten sam co `site` w astro.config.mjs
-  adresStrony: 'https://domena.pl',
+  // docelowy adres – ten sam co `site` w astro.config.mjs
+  adresStrony: 'https://klaudiusz-wozniak.pl',
 
   osoba: {
     tytul: 'inż.',
@@ -18,16 +18,18 @@ export const SITE = {
   },
 
   telefon: '+48 795 161 432',
-  emailOgolny: 'kontakt@domena.pl', // [ROBOCZE]
+  emailOgolny: 'kontakt@klaudiusz-wozniak.pl',
 
   adres: {
     ulica: '',
     kodMiasto: 'Głogówek i okolice',
   },
 
+  // Po rejestracji w CEIDG wpisz pełną nazwę i NIP. Dopóki są puste,
+  // stopka i polityka prywatności pokazują samo imię i nazwisko.
   firma: {
-    nazwa: '[ROBOCZE] pełna nazwa firmy z CEIDG',
-    nip: '[ROBOCZE] NIP',
+    nazwa: '',
+    nip: '',
   },
 
   // Dwie marki = dwie sekcje strony: /mediacje/ i /technika/
@@ -36,7 +38,7 @@ export const SITE = {
       nazwa: 'Mediacje',
       rola: 'Mediator',
       opis: 'Spory gospodarcze, techniczne i budowlane. Mediacje sądowe i pozasądowe.',
-      email: 'mediacje@domena.pl', // [ROBOCZE]
+      email: 'mediacje@klaudiusz-wozniak.pl',
       obszar: 'Głogówek · Prudnik · Opole · Kędzierzyn-Koźle · także online',
       tytulStrony: 'Mediator inż. Klaudiusz Woźniak – mediacje gospodarcze, techniczne i budowlane',
       opisStrony:
@@ -44,13 +46,13 @@ export const SITE = {
     },
     technika: {
       nazwa: 'Technika',
-      rola: 'Automatyka · Energetyka · OZE',
-      opis: 'Instalacje OZE, zasilanie awaryjne, automatyka, sterowanie i monitoring.',
-      email: 'technika@domena.pl', // [ROBOCZE]
+      rola: 'Energia · Automatyka · Ogrzewanie',
+      opis: 'Instalacje OZE, zasilanie awaryjne, automatyka, ogrzewanie i monitoring.',
+      email: 'technika@klaudiusz-wozniak.pl',
       obszar: 'Województwo opolskie i śląskie', // [ROBOCZE] do potwierdzenia
-      tytulStrony: 'inż. Klaudiusz Woźniak – automatyka, energetyka i OZE',
+      tytulStrony: 'inż. Klaudiusz Woźniak – energia, automatyka i ogrzewanie',
       opisStrony:
-        'Fotowoltaika, magazyny energii, agregaty i zasilanie awaryjne, automatyka, sterowanie i monitoring. Od projektu po serwis.',
+        'Fotowoltaika, magazyny energii, agregaty i zasilanie awaryjne, automatyka, ogrzewanie i monitoring. Od projektu po serwis.',
     },
   },
 } as const;

@@ -10,12 +10,10 @@ import { SITE } from '../config/site';
   <main class="artykul">
     <div class="kontener">
       <h1>Polityka prywatności</h1>
-      <p class="uwaga-robocza">[ROBOCZE] Szkic – do weryfikacji przed publikacją.</p>
 
       <h2>Administrator danych</h2>
       <p>
-        Administratorem danych osobowych jest {SITE.firma.nazwa}, {SITE.adres.ulica},
-        {SITE.adres.kodMiasto}, NIP: {SITE.firma.nip}. Kontakt:
+        Administratorem danych osobowych jest {SITE.firma.nazwa || SITE.osoba.imieNazwisko}, {`${SITE.adres.ulica}, ${SITE.adres.kodMiasto}`}{SITE.firma.nip && `, NIP: ${SITE.firma.nip}`}. Kontakt:
         <a href={`mailto:${SITE.emailOgolny}`}>{SITE.emailOgolny}</a>, tel. {SITE.telefon}.
       </p>
 

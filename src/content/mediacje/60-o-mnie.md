@@ -11,5 +11,4 @@ konkretne i możliwe do wykonania.
 
 - Ukończony kurs mediatora (48 h) zgodny ze standardami szkolenia mediatorów
   Społecznej Rady ds. ADR przy Ministrze Sprawiedliwości
-- [ROBOCZE: po wpisie – „Mediator stały przy Sądzie Okręgowym w Opolu”]
-- [ROBOCZE: doświadczenie zawodowe – lata w utrzymaniu ruchu, branża]
+- Wieloletnie doświadczenie w utrzymaniu ruchu w przemyśle ciężkim

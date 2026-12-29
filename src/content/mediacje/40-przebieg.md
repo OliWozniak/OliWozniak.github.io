@@ -1,6 +1,7 @@
 ---
 tytul: Jak wygląda mediacja
 kolejnosc: 40
+ukryj: true # mediacje na razie jako wizytówka
 uklad: kroki
 menu: Przebieg
 elementy:

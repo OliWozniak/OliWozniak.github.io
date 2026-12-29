@@ -1,6 +1,7 @@
 ---
 tytul: Koszty
 kolejnosc: 50
+ukryj: true # mediacje na razie jako wizytówka
 uklad: tekst
 menu: Koszty
 ---
