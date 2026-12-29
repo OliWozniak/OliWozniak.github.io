@@ -13,6 +13,6 @@ elementy:
     opis: Szafy sterownicze, modernizacja układów sterowania, automatyzacja istniejących instalacji.
   - tytul: Ogrzewanie (CO)
     opis: Instalacje centralnego ogrzewania w domach – dobór, wykonanie i sterowanie.
-  - tytul: Monitoring, pomiary, sensoryka
-    opis: Zdalny podgląd pracy instalacji, czujniki, alarmy i pomiary – zanim usterka stanie się awarią.
+  - tytul: Monitoring i czujniki
+    opis: Zdalny podgląd pracy instalacji, czujniki i alarmy – zanim usterka stanie się awarią.
 ---

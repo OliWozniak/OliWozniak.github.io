@@ -6,7 +6,7 @@ elementy:
   - tytul: Gospodarstwa rolne
     opis: Zasilanie awaryjne budynków inwentarskich, instalacje PV, monitoring.
   - tytul: Firmy i zakłady
-    opis: Automatyka, modernizacje, zasilanie rezerwowe, pomiary i diagnostyka.
+    opis: Automatyka, modernizacje, zasilanie rezerwowe, monitoring i diagnostyka.
   - tytul: Domy
     opis: Fotowoltaika, magazyny energii, agregaty, inteligentne sterowanie.
   - tytul: Gminy i instytucje
