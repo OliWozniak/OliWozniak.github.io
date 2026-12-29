@@ -9,6 +9,6 @@ menu: O mnie
 i neutralnie, dbając o to, by każda ze stron została wysłuchana, a porozumienie było
 konkretne i możliwe do wykonania.
 
-- Ukończony kurs mediatora (48 h) zgodny ze standardami szkolenia mediatorów
+- Ukończony kurs podstawowy na mediatora (48 h, 2026) zgodny ze standardami szkolenia mediatorów
   Społecznej Rady ds. ADR przy Ministrze Sprawiedliwości
-- Wieloletnie doświadczenie w utrzymaniu ruchu w przemyśle ciężkim
+- Wieloletnie doświadczenie w utrzymaniu ruchu w koksowni
