@@ -3,7 +3,7 @@
 // Strona nie ma formularzy, cookies ani statystyk. Jeśli to się zmieni – zaktualizować.
 import Baza from '../layouts/Baza.astro';
 import Stopka from '../components/Stopka.astro';
-import { SITE } from '../config/site';
+import { SITE, adresPelny } from '../config/site';
 ---
 
 <Baza tytul="Polityka prywatności">
@@ -13,7 +13,7 @@ import { SITE } from '../config/site';
 
       <h2>Administrator danych</h2>
       <p>
-        Administratorem danych osobowych jest {SITE.firma.nazwa || SITE.osoba.imieNazwisko}, {`${SITE.adres.ulica}, ${SITE.adres.kodMiasto}`}{SITE.firma.nip && `, NIP: ${SITE.firma.nip}`}. Kontakt:
+        Administratorem danych osobowych jest {SITE.firma.nazwa || SITE.osoba.imieNazwisko}, {adresPelny}{SITE.firma.nip && `, NIP: ${SITE.firma.nip}`}. Kontakt:
         <a href={`mailto:${SITE.emailOgolny}`}>{SITE.emailOgolny}</a>, tel. {SITE.telefon}.
       </p>
 

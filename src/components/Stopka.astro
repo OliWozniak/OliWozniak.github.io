@@ -1,6 +1,6 @@
 ---
 // Stopka: dane rejestrowe firmy (wymagane), kontakt, linki.
-import { SITE, telHref, type Marka } from '../config/site';
+import { SITE, adresPelny, telHref, type Marka } from '../config/site';
 
 interface Props {
   /** Na stronie marki: e-mail marki i link do strony głównej */
@@ -17,7 +17,7 @@ const rok = new Date().getFullYear();
   <div class="kontener stopka-siatka">
     <div>
       <p class="stopka-firma">{SITE.firma.nazwa || osoba}</p>
-      <p>{SITE.adres.ulica}, {SITE.adres.kodMiasto}</p>
+      <p>{adresPelny}</p>
       {SITE.firma.nip && <p>NIP: {SITE.firma.nip}</p>}
     </div>
     <div>

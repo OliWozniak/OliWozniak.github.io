@@ -21,6 +21,8 @@ export const SITE = {
   emailOgolny: 'kontakt@klaudiusz-wozniak.pl',
 
   adres: {
+    // Puste = na stronie widać samą miejscowość. Ulicę wpisz dopiero za zgodą taty
+    // (repozytorium jest publiczne, razem z historią zmian).
     ulica: '',
     kodMiasto: 'Głogówek i okolice',
   },
@@ -58,6 +60,9 @@ export const SITE = {
 } as const;
 
 export type Marka = keyof typeof SITE.marki;
+
+/** „ulica, miejscowość” albo sama miejscowość, gdy ulica jest pusta */
+export const adresPelny = [SITE.adres.ulica, SITE.adres.kodMiasto].filter(Boolean).join(', ');
 
 /** „+48 795 161 432” → „tel:+48795161432” (link do dzwonienia jednym kliknięciem) */
 export const telHref = (telefon: string) => 'tel:' + telefon.replace(/[^\d+]/g, '');

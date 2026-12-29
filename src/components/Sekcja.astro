@@ -8,7 +8,7 @@
 //   kontakt – telefon, e-mail, obszar działania + tekst z pliku .md
 import type { CollectionEntry } from 'astro:content';
 import sygnetTechnika from '../assets/logo/technika-sygnet-na-ciemne.svg';
-import { SITE, telHref, type Marka } from '../config/site';
+import { SITE, adresPelny, telHref, type Marka } from '../config/site';
 
 interface Props {
   marka: Marka;
@@ -59,7 +59,7 @@ const kolumny = n <= 4 ? Math.max(n, 1) : n % 3 === 0 ? 3 : n % 4 === 0 ? 4 : 3;
             </a>
             <p class="kontakt-meta">{m.obszar}</p>
             <p class="kontakt-meta">
-              {SITE.adres.ulica}, {SITE.adres.kodMiasto}
+              {adresPelny}
             </p>
           </div>
         )}
