@@ -1,0 +1,17 @@
+---
+// Logo marki. Pliki w src/assets/logo/ są skopiowane z repo `logo` (../logo/pliki/).
+// Technika: sygnet z napisem. Mediacje: sam napis, bez osobnego znaczka.
+import technika from '../assets/logo/technika.svg';
+import mediacje from '../assets/logo/mediacje.svg';
+import { SITE, type Marka } from '../config/site';
+
+interface Props {
+  marka: Marka;
+}
+
+const { marka } = Astro.props;
+const plik = { technika, mediacje }[marka];
+const alt = `${SITE.osoba.imieNazwisko} – ${SITE.marki[marka].rola}`;
+---
+
+<img class={`logo logo-${marka}`} src={plik.src} width={Math.round(plik.width)} height={Math.round(plik.height)} alt={alt} />

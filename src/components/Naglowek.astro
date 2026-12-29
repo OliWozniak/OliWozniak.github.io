@@ -1,5 +1,5 @@
 ---
-import Sygnet from './Sygnet.astro';
+import Logo from './Logo.astro';
 import { SITE, telHref, type Marka } from '../config/site';
 
 interface Props {
@@ -9,19 +9,17 @@ interface Props {
 }
 
 const { marka, menu } = Astro.props;
-const m = SITE.marki[marka];
 ---
 
 <header class="naglowek">
   <div class="kontener naglowek-wiersz">
     <a class="marka" href={`/${marka}/`}>
-      <Sygnet marka={marka} />
-      <span class="marka-tekst">
-        <span class="marka-osoba">{SITE.osoba.tytul} {SITE.osoba.imieNazwisko}</span>
-        <span class="marka-rola">{m.rola}</span>
-      </span>
+      <Logo marka={marka} />
     </a>
-    <a class="przycisk przycisk-maly" href={telHref(SITE.telefon)}>{SITE.telefon}</a>
+    <a class="przycisk przycisk-maly" href={telHref(SITE.telefon)} aria-label={`Zadzwoń: ${SITE.telefon}`}>
+      <span class="tel-pelny">{SITE.telefon}</span>
+      <span class="tel-krotki">Zadzwoń</span>
+    </a>
   </div>
   {
     menu.length > 0 && (

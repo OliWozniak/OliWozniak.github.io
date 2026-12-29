@@ -5,7 +5,7 @@ Statyczna strona w [Astro](https://docs.astro.build), wersja robocza.
 ```
 domena.pl/            ← „rozdroże”: dwa wejścia
 domena.pl/mediacje/   ← strona mediatora
-domena.pl/technika/   ← automatyka, energetyka, OZE
+domena.pl/technika/   ← energia, automatyka, ogrzewanie
 ```
 
 Jak kupić domenę, pocztę i podpiąć stronę pod GitHuba: [PORADNIK-domena-poczta-github.md](PORADNIK-domena-poczta-github.md).
@@ -58,7 +58,7 @@ Jeśli `npm run build` przechodzi bez błędów, to na GitHubie też się zbuduj
 | politykę prywatności | `src/pages/polityka-prywatnosci.astro` |
 | **kolory, odstępy, wygląd** | `src/styles/global.css` (kolory marek są na górze pliku) |
 | wygląd poszczególnych układów sekcji | `src/components/Sekcja.astro` |
-| nagłówek, stopkę, sygnety | `src/components/Naglowek.astro`, `Stopka.astro`, `Sygnet.astro` |
+| nagłówek, stopkę, logo | `src/components/Naglowek.astro`, `Stopka.astro`, `Logo.astro` (pliki logo: `src/assets/logo/`) |
 | docelowy adres strony | `astro.config.mjs` (`site`) **i** `src/config/site.ts` (`adresStrony`) |
 | ikonki w karcie przeglądarki | `public/favicon*.svg` |
 | automatyczną publikację | `.github/workflows/deploy.yml` (zwykle nie trzeba ruszać) |
@@ -101,7 +101,7 @@ Tu zwykły tekst (Markdown): **pogrubienie**, *kursywa*, listy z myślnikami, [l
 
 | `uklad` | Co pokazuje |
 |---|---|
-| `start` | ciemny baner na górze: sygnet, tytuł, tekst, przyciski „Zadzwoń” i „Napisz” |
+| `start` | ciemny baner na górze: sygnet (tylko technika), tytuł, tekst, przyciski „Zadzwoń” i „Napisz” |
 | `tekst` | sam tekst z pliku |
 | `karty` | tekst (opcjonalnie) i siatka kart z `elementy` |
 | `kroki` | ponumerowane kroki 01, 02, 03… z `elementy` |
@@ -155,7 +155,7 @@ strona/
     ├── config/site.ts        DANE KONTAKTOWE I FIRMOWE
     ├── content/              TEKSTY (mediacje/, technika/)
     ├── content.config.ts     opis pól w plikach .md
-    ├── components/           klocki: nagłówek, stopka, sekcja, sygnet
+    ├── components/           klocki: nagłówek, stopka, sekcja, logo
     ├── layouts/Baza.astro    szkielet HTML każdej strony
     ├── pages/                adresy: /, /mediacje/, /technika/, /polityka-prywatnosci/
     └── styles/global.css     wygląd i kolory

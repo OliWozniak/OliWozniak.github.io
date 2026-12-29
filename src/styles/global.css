@@ -16,12 +16,12 @@
 }
 
 [data-marka='technika'] {
-  --glowny: #2b2f33;          /* grafit */
-  --akcent: #f2a900;          /* bursztyn – TYLKO grafika, nie drobny tekst na białym */
-  --akcent-tekst: #2b2f33;
-  --akcent-na-ciemnym: #f2a900;
+  --glowny: #0f4c5c;          /* petrol */
+  --akcent: #d0602a;          /* miedź – grafika, nie drobny tekst na białym */
+  --akcent-tekst: #a8481b;    /* ciemniejsza miedź – gdy akcent jest tekstem na białym */
+  --akcent-na-ciemnym: #f29559;
   --szary: #5e6469;
-  --tlo-alt: #f4f5f6;
+  --tlo-alt: #f3f7f8;
 }
 
 :root {
@@ -114,11 +114,6 @@ img { max-width: 100%; height: auto; }
   white-space: nowrap;
 }
 
-[data-marka='technika'] .przycisk-maly {
-  background: var(--akcent);
-  color: var(--glowny);
-}
-
 /* ── Nagłówek ─────────────────────────────────────────────────────────── */
 
 .naglowek {
@@ -141,27 +136,16 @@ img { max-width: 100%; height: auto; }
 .marka {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  flex: 0 1 17.5rem;
+  min-width: 0;
   text-decoration: none;
 }
 
-.marka-tekst {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
-}
+.tel-krotki { display: none; }
 
-.marka-osoba {
-  color: var(--glowny);
-  font-weight: 700;
-}
-
-.marka-rola {
-  color: var(--szary);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+@media (max-width: 34rem) {
+  .tel-pelny { display: none; }
+  .tel-krotki { display: inline; }
 }
 
 .menu ul {
@@ -189,32 +173,17 @@ img { max-width: 100%; height: auto; }
   color: var(--glowny);
 }
 
-/* ── Sygnet ───────────────────────────────────────────────────────────── */
+/* ── Logo ─────────────────────────────────────────────────────────────── */
 
-.sygnet {
+/* Szerokości dobrane tak, żeby nazwisko miało w obu markach tę samą wielkość. */
+.logo {
   display: block;
-  width: auto;
-  overflow: visible;
-  flex: none;
+  width: 100%;
+  height: auto;
 }
 
-.sygnet-linia {
-  fill: none;
-  stroke: var(--glowny);
-  stroke-width: 0.5;
-}
-
-.sygnet-akcent { fill: var(--akcent); }
-
-.sygnet-fala {
-  fill: none;
-  stroke: var(--akcent);
-  stroke-width: 0.65;
-  stroke-linecap: round;
-}
-
-.sygnet-ciemny .sygnet-linia { stroke: #fff; }
-.sygnet-ciemny .sygnet-akcent { fill: var(--akcent-na-ciemnym); }
+.logo-technika { max-width: 17.5rem; }
+.logo-mediacje { max-width: 14.16rem; }
 
 /* ── Sekcja „start” (baner) ───────────────────────────────────────────── */
 
@@ -225,7 +194,7 @@ img { max-width: 100%; height: auto; }
   scroll-margin-top: 7rem;
 }
 
-.start .sygnet { margin-bottom: 1.5rem; }
+.start-sygnet { display: block; margin-bottom: 1.5rem; }
 
 .start h1 {
   max-width: 22ch;
@@ -256,7 +225,7 @@ img { max-width: 100%; height: auto; }
 
 .start .przycisk {
   background: var(--akcent-na-ciemnym);
-  color: var(--glowny);
+  color: #0a2a34; /* ciemniejszy od --glowny, żeby napis był czytelny */
 }
 
 .start .przycisk-obrys {
@@ -454,11 +423,6 @@ img { max-width: 100%; height: auto; }
   padding-block: clamp(3rem, 10vw, 7rem);
 }
 
-.rozdroze-lead {
-  color: var(--szary);
-  font-size: 1.35rem;
-}
-
 .drzwi {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
@@ -479,18 +443,11 @@ img { max-width: 100%; height: auto; }
   transition: box-shadow 0.15s, transform 0.15s;
 }
 
-.drzwi-kafel .sygnet { align-self: flex-start; }
+.drzwi-kafel .logo { margin-block: 0.25rem 0.75rem; }
 
 .drzwi-kafel:hover {
   box-shadow: 0 10px 30px rgb(20 30 50 / 0.12);
   transform: translateY(-2px);
-}
-
-.drzwi-rola {
-  margin-top: 0.5rem;
-  color: var(--glowny);
-  font-size: 1.5rem;
-  font-weight: 700;
 }
 
 .drzwi-opis { color: var(--szary); }
