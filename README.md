@@ -91,7 +91,7 @@ Tu zwykły tekst (Markdown): **pogrubienie**, *kursywa*, listy z myślnikami, [l
 |---|---|---|
 | `tytul` | tak | nagłówek sekcji. W układzie `start` to duży tytuł strony. |
 | `kolejnosc` | tak | liczba, sekcje idą rosnąco. Numeruj co 10, żeby łatwo coś wstawić. |
-| `uklad` | tak | `start`, `tekst`, `karty`, `kroki`, `faq` albo `kontakt` |
+| `uklad` | tak | `start`, `tekst`, `karty`, `ikony`, `kolumny`, `zestawienie`, `kroki`, `faq` albo `kontakt` |
 | `menu` | nie | jeśli jest, sekcja pojawia się w menu pod tą nazwą |
 | `kotwica` | nie | końcówka adresu (`#koszty`). Domyślnie powstaje z nazwy pliku bez numeru. |
 | `ukryj` | nie | `true` chowa sekcję (szkic, np. realizacje bez zdjęć) |
@@ -104,7 +104,10 @@ Tu zwykły tekst (Markdown): **pogrubienie**, *kursywa*, listy z myślnikami, [l
 | `start` | ciemny baner na górze: sygnet (tylko technika), tytuł, tekst, przyciski „Zadzwoń” i „Napisz” |
 | `tekst` | sam tekst z pliku |
 | `karty` | tekst (opcjonalnie) i siatka kart z `elementy` |
-| `kroki` | ponumerowane kroki 01, 02, 03… z `elementy` |
+| `ikony` | nagłówek z lewej, z prawej lista z `elementy`. Każdy element może mieć `ikona`: `slonce`, `zasilanie`, `sterowanie`, `ogrzewanie`, `monitoring` |
+| `kolumny` | sam tekst z `elementy` w dwóch kolumnach, bez ramek |
+| `zestawienie` | wiersze „nazwa, opis” z `elementy` na ciemnym tle |
+| `kroki` | ponumerowane kroki z `elementy` na osi (na telefonie pionowej) |
 | `faq` | rozwijane pytania z `elementy` |
 | `kontakt` | duży telefon, e-mail, obszar i adres z `site.ts`, plus tekst z pliku |
 

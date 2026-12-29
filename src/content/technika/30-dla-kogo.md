@@ -1,7 +1,7 @@
 ---
 tytul: Dla kogo
 kolejnosc: 30
-uklad: karty
+uklad: kolumny
 elementy:
   - tytul: Gospodarstwa rolne
     opis: Zasilanie awaryjne budynków inwentarskich, instalacje PV, monitoring.

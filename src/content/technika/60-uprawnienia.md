@@ -1,7 +1,7 @@
 ---
 tytul: Uprawnienia i doświadczenie
 kolejnosc: 60
-uklad: karty
+uklad: zestawienie
 menu: Uprawnienia
 # Na podstawie świadectw kwalifikacyjnych (E i D). Nie wpisuj tu numerów świadectw ani PESEL-u.
 # Ważność: elektryczne do 17.03.2031, automatyka cieplna do 15.07.2031.

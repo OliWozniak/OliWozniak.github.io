@@ -1,0 +1,30 @@
+---
+// Proste ikony liniowe do układu „ikony”. Kolor bierze się z CSS (currentColor).
+// Nowa ikona: dopisz nazwę i ścieżki tutaj oraz nazwę w src/content.config.ts.
+interface Props {
+  nazwa: 'slonce' | 'zasilanie' | 'sterowanie' | 'ogrzewanie' | 'monitoring';
+}
+
+const ksztalty = {
+  slonce:
+    '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>',
+  zasilanie: '<path d="M13.5 2.5 5 13.5h6l-.5 8L19 10.5h-6z"/>',
+  sterowanie:
+    '<path d="M5 3v6M5 13v8M12 3v10M12 17v4M19 3v3M19 10v11"/><circle cx="5" cy="11" r="2"/><circle cx="12" cy="15" r="2"/><circle cx="19" cy="8" r="2"/>',
+  ogrzewanie:
+    '<path d="M12 2.5c.6 3.6 6 6 6 11.500a6 6 0 0 1-12 0c0-2.300 1.200-4 2.500-5.200.2 1.700.9 2.700 2 3.200-.4-3.500.2-6.800 1.500-9.500z"/>',
+  monitoring: '<path d="M2.500 12h4l2.500-7 5 14 2.500-7h5"/>',
+};
+---
+
+<svg
+  class="ikona"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  set:html={ksztalty[Astro.props.nazwa]}
+/>

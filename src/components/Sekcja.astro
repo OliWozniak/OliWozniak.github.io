@@ -3,10 +3,14 @@
 //   start   – duży baner na górze (tytuł + tekst + przyciski kontaktu)
 //   tekst   – zwykły tekst z pliku .md
 //   karty   – siatka kart z listy `elementy`
-//   kroki   – ponumerowane kroki z listy `elementy`
+//   ikony   – lista z ikonami, nagłówek z lewej (`elementy` z polem `ikona`)
+//   kolumny – sam tekst w dwóch kolumnach, bez ramek
+//   zestawienie – wiersze „nazwa | opis” na ciemnym tle
+//   kroki   – ponumerowane kroki na osi z listy `elementy`
 //   faq     – rozwijane pytania i odpowiedzi z listy `elementy`
 //   kontakt – telefon, e-mail, obszar działania + tekst z pliku .md
 import type { CollectionEntry } from 'astro:content';
+import Ikona from './Ikona.astro';
 import sygnetTechnika from '../assets/logo/technika-sygnet-na-ciemne.svg';
 import { SITE, adresPelny, telHref, type Marka } from '../config/site';
 
@@ -79,11 +83,47 @@ const kolumny = n <= 4 ? Math.max(n, 1) : n % 3 === 0 ? 3 : n % 4 === 0 ? 4 : 3;
           </ul>
         )}
 
+        {uklad === 'ikony' && (
+          <ul class="ikony">
+            {elementy.map((e) => (
+              <li>
+                {e.ikona && <Ikona nazwa={e.ikona} />}
+                <div>
+                  <h3>{e.tytul}</h3>
+                  <p>{e.opis}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {uklad === 'kolumny' && (
+          <ul class="kolumny">
+            {elementy.map((e) => (
+              <li>
+                <h3>{e.tytul}</h3>
+                <p>{e.opis}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {uklad === 'zestawienie' && (
+          <dl class="zestawienie">
+            {elementy.map((e) => (
+              <div>
+                <dt>{e.tytul}</dt>
+                <dd>{e.opis}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
         {uklad === 'kroki' && (
           <ol class="kroki">
             {elementy.map((e, i) => (
               <li>
-                <span class="kroki-nr">{String(i + 1).padStart(2, '0')}</span>
+                <span class="kroki-nr">{i + 1}</span>
                 <h3>{e.tytul}</h3>
                 <p>{e.opis}</p>
               </li>

@@ -14,19 +14,21 @@ const sekcja = z.object({
   /** Kolejność na stronie – rosnąco (10, 20, 30… zostawia miejsce na wstawki) */
   kolejnosc: z.number(),
   /** Wygląd sekcji */
-  uklad: z.enum(['start', 'tekst', 'karty', 'kroki', 'faq', 'kontakt']),
+  uklad: z.enum(['start', 'tekst', 'karty', 'ikony', 'kolumny', 'zestawienie', 'kroki', 'faq', 'kontakt']),
   /** Jeśli podane – sekcja pojawia się w menu pod tą nazwą */
   menu: z.string().optional(),
   /** Końcówka adresu, np. „koszty” → domena.pl/mediacje/#koszty (domyślnie z nazwy pliku) */
   kotwica: z.string().optional(),
   /** true = sekcja schowana (szkic, jeszcze niegotowa) */
   ukryj: z.boolean().default(false),
-  /** Elementy dla układów „karty”, „kroki”, „faq” (w FAQ: tytul = pytanie, opis = odpowiedź) */
+  /** Elementy dla układów „karty”, „ikony”, „kolumny”, „zestawienie”, „kroki”, „faq” (w FAQ: tytul = pytanie, opis = odpowiedź) */
   elementy: z
     .array(
       z.object({
         tytul: z.string(),
         opis: z.string(),
+        /** Tylko dla układu „ikony” (rysunki: src/components/Ikona.astro) */
+        ikona: z.enum(['slonce', 'zasilanie', 'sterowanie', 'ogrzewanie', 'monitoring']).optional(),
       }),
     )
     .default([]),
