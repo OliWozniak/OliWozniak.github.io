@@ -23,6 +23,7 @@ const rok = new Date().getFullYear();
     <div>
       <p><a href={telHref(SITE.telefon)}>{SITE.telefon}</a></p>
       <p><a href={`mailto:${email}`}>{email}</a></p>
+      {SITE.linkedin && <p><a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a></p>}
     </div>
     <div>
       <p><a href="/polityka-prywatnosci/">Polityka prywatności</a></p>

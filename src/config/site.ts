@@ -20,6 +20,9 @@ export const SITE = {
   telefon: '+48 795 161 432',
   emailOgolny: 'kontakt@klaudiusz-wozniak.pl',
 
+  // Profil taty na LinkedIn (stopka i sekcja kontaktu). Puste = link znika.
+  linkedin: 'https://www.linkedin.com/in/klaudiusz-wo%C5%BAniak-a60a9764/',
+
   adres: {
     // Puste = na stronie widać samą miejscowość. Ulicę wpisz dopiero za zgodą taty
     // (repozytorium jest publiczne, razem z historią zmian).

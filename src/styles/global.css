@@ -486,6 +486,12 @@ img { max-width: 100%; height: auto; }
   font-weight: 600;
 }
 
+.kontakt-linkedin {
+  margin-top: 0.5rem;
+  color: var(--glowny);
+  font-weight: 600;
+}
+
 .kontakt-meta {
   margin: 0;
   color: var(--szary);

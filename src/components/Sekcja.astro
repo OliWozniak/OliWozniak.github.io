@@ -65,6 +65,11 @@ const kolumny = n <= 4 ? Math.max(n, 1) : n % 3 === 0 ? 3 : n % 4 === 0 ? 4 : 3;
             <p class="kontakt-meta">
               {adresPelny}
             </p>
+            {SITE.linkedin && (
+              <a class="kontakt-linkedin" href={SITE.linkedin} target="_blank" rel="noopener">
+                Profil na LinkedIn
+              </a>
+            )}
           </div>
         )}
 
