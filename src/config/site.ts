@@ -7,7 +7,7 @@
 export const SITE = {
   // Dopóki true: na górze każdej strony jest żółty pasek „Wersja robocza”,
   // a wyszukiwarki dostają informację, żeby strony nie indeksować.
-  wersjaRobocza: true,
+  wersjaRobocza: false,
 
   // docelowy adres – ten sam co `site` w astro.config.mjs
   adresStrony: 'https://klaudiusz-wozniak.pl',

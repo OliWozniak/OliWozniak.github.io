@@ -146,7 +146,7 @@ Albo w VS Code: panel **Source Control** → opis → **Commit** → **Sync Chan
 
 - [ ] Wszystkie `[ROBOCZE]` uzupełnione (`grep -rn "ROBOCZE" src astro.config.mjs`)
 - [ ] Prawdziwa domena w `astro.config.mjs` i `src/config/site.ts`
-- [ ] `wersjaRobocza: false` w `src/config/site.ts` (znika żółty pasek, wyszukiwarki mogą indeksować)
+- [x] `wersjaRobocza: false` w `src/config/site.ts` (znika żółty pasek, wyszukiwarki mogą indeksować)
 - [ ] Polityka prywatności przejrzana
 - [ ] Prawdziwe zdjęcie do „O mnie” i realizacje do techniki (wtedy `ukryj: false`)
 - [x] Mapa strony dla wyszukiwarek i podgląd linku
