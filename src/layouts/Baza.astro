@@ -14,6 +14,10 @@ interface Props {
 const { tytul, opis, marka = 'neutralna' } = Astro.props;
 const favicon = marka === 'neutralna' ? '/favicon.svg' : `/favicon-${marka}.svg`;
 const kanoniczny = new URL(Astro.url.pathname, Astro.site);
+// Obrazek podglądu linku (WhatsApp, Facebook, LinkedIn): public/podglad-*.png, 1200×630
+const podglad = new URL(`/podglad-${marka}.png`, Astro.site);
+const osoba = `${SITE.osoba.tytul} ${SITE.osoba.imieNazwisko}`;
+const podgladAlt = marka === 'neutralna' ? osoba : `${osoba} – ${SITE.marki[marka].rola}`;
 ---
 
 <!doctype html>
@@ -25,6 +29,18 @@ const kanoniczny = new URL(Astro.url.pathname, Astro.site);
     {opis && <meta name="description" content={opis} />}
     <link rel="canonical" href={kanoniczny} />
     <link rel="icon" type="image/svg+xml" href={favicon} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content={osoba} />
+    <meta property="og:title" content={tytul} />
+    {opis && <meta property="og:description" content={opis} />}
+    <meta property="og:url" content={kanoniczny} />
+    <meta property="og:image" content={podglad} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={podgladAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     {SITE.wersjaRobocza && <meta name="robots" content="noindex, nofollow" />}
     <meta name="generator" content={Astro.generator} />
   </head>

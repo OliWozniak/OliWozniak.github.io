@@ -61,6 +61,9 @@ Jeśli `npm run build` przechodzi bez błędów, to na GitHubie też się zbuduj
 | nagłówek, stopkę, logo | `src/components/Naglowek.astro`, `Stopka.astro`, `Logo.astro` (pliki logo: `src/assets/logo/`) |
 | docelowy adres strony | `astro.config.mjs` (`site`) **i** `src/config/site.ts` (`adresStrony`) |
 | ikonki w karcie przeglądarki | `public/favicon*.svg` |
+| obrazki podglądu linku (WhatsApp, Facebook, LinkedIn) | `public/podglad-*.png`, 1200×630. To gotowe pliki: po zmianie logo, domeny lub oferty trzeba je przygotować od nowa |
+| tytuł i opis strony w Google i w podglądzie linku | `src/config/site.ts` (`tytulStrony`, `opisStrony`), strona główna: `src/pages/index.astro` |
+| mapę strony dla wyszukiwarek | powstaje sama przy budowaniu (`astro.config.mjs`, `integrations`), adres podaje `public/robots.txt` |
 | automatyczną publikację | `.github/workflows/deploy.yml` (zwykle nie trzeba ruszać) |
 
 ---
@@ -146,7 +149,8 @@ Albo w VS Code: panel **Source Control** → opis → **Commit** → **Sync Chan
 - [ ] `wersjaRobocza: false` w `src/config/site.ts` (znika żółty pasek, wyszukiwarki mogą indeksować)
 - [ ] Polityka prywatności przejrzana
 - [ ] Prawdziwe zdjęcie do „O mnie” i realizacje do techniki (wtedy `ukryj: false`)
-- [ ] Mapa strony dla wyszukiwarek: integracja `@astrojs/sitemap` (`npx astro add sitemap`)
+- [x] Mapa strony dla wyszukiwarek i podgląd linku
+- [ ] Po wyłączeniu wersji roboczej: Google Search Console (weryfikacja domeny rekordem TXT w OVH, potem zgłoszenie `https://klaudiusz-wozniak.pl/sitemap-index.xml`)
 
 ## Struktura
 
@@ -155,7 +159,7 @@ strona/
 ├── astro.config.mjs          konfiguracja Astro (adres strony)
 ├── package.json              zależności i polecenia npm
 ├── .github/workflows/        automatyczna publikacja na GitHub Pages
-├── public/                   pliki kopiowane bez zmian (favikony)
+├── public/                   pliki kopiowane bez zmian (favikony, obrazki podglądu, robots.txt)
 └── src/
     ├── config/site.ts        DANE KONTAKTOWE I FIRMOWE
     ├── content/              TEKSTY (mediacje/, technika/)
