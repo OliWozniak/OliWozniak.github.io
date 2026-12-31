@@ -1,7 +1,8 @@
 ---
 // Jedna sekcja strony. Wygląd zależy od pola `uklad` w pliku .md:
 //   start   – duży baner na górze (tytuł + tekst + przyciski kontaktu)
-//   tekst   – zwykły tekst z pliku .md
+//   tekst   – zwykły tekst z pliku .md, opcjonalnie ze zdjęciem obok (`zdjecie`)
+//   pas     – ciemny pas ze zdjęciem w tle i jednym zdaniem (`tytul`), rozbija tekst
 //   karty   – siatka kart z listy `elementy`
 //   ikony   – lista z ikonami, nagłówek z lewej (`elementy` z polem `ikona`)
 //   kolumny – sam tekst w dwóch kolumnach, bez ramek
@@ -10,6 +11,7 @@
 //   faq     – rozwijane pytania i odpowiedzi z listy `elementy`
 //   kontakt – telefon, e-mail, obszar działania + tekst z pliku .md
 import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import Ikona from './Ikona.astro';
 import sygnetTechnika from '../assets/logo/technika-sygnet-na-ciemne.svg';
 import { SITE, adresPelny, telHref, type Marka } from '../config/site';
@@ -21,7 +23,7 @@ interface Props {
 }
 
 const { marka, kotwica, dane } = Astro.props;
-const { uklad, tytul, elementy } = dane;
+const { uklad, tytul, elementy, zdjecie } = dane;
 const m = SITE.marki[marka];
 
 // Ile kolumn kart: do 4 elementów – wszystkie w jednym rzędzie; 6, 9… – po 3; 8 – po 4.
@@ -48,8 +50,15 @@ const kolumny = n <= 4 ? Math.max(n, 1) : n % 3 === 0 ? 3 : n % 4 === 0 ? 4 : 3;
         </div>
       </div>
     </section>
+  ) : uklad === 'pas' ? (
+    <section id={kotwica} class="pas">
+      {zdjecie && <Image class="pas-zdjecie" src={zdjecie.plik} alt={zdjecie.alt} quality={88} />}
+      <div class="kontener">
+        <p class="pas-tekst">{tytul}</p>
+      </div>
+    </section>
   ) : (
-    <section id={kotwica} class:list={['sekcja', `uklad-${uklad}`]}>
+    <section id={kotwica} class:list={['sekcja', `uklad-${uklad}`, { 'ze-zdjeciem': uklad === 'tekst' && zdjecie }]}>
       <div class="kontener">
         <h2>{tytul}</h2>
 
@@ -76,6 +85,13 @@ const kolumny = n <= 4 ? Math.max(n, 1) : n % 3 === 0 ? 3 : n % 4 === 0 ? 4 : 3;
         <div class="tresc">
           <slot />
         </div>
+
+        {uklad === 'tekst' && zdjecie && (
+          <figure class="zdjecie">
+            <Image src={zdjecie.plik} alt={zdjecie.alt} quality={85} />
+            {zdjecie.podpis && <figcaption>{zdjecie.podpis}</figcaption>}
+          </figure>
+        )}
 
         {uklad === 'karty' && (
           <ul class="karty" style={`--kolumny: ${kolumny}`}>

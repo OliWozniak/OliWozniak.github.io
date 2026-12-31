@@ -257,6 +257,88 @@ img { max-width: 100%; height: auto; }
 .tresc ul { padding-left: 1.2rem; }
 .tresc li + li { margin-top: 0.4rem; }
 
+/* pas – zdjęcie w tle przechodzi w kolor marki, na nim jedno zdanie */
+.pas {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 24rem;
+  padding-block: 2rem;
+  overflow: hidden;
+  background: var(--glowny);
+}
+
+.pas-zdjecie {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 16rem;
+  object-fit: cover;
+  object-position: 92% 30%;
+  opacity: 0.85;
+  mask-image: linear-gradient(to top, transparent, #000 55%);
+}
+
+.pas .kontener { position: relative; }
+
+.pas-tekst {
+  max-width: 17em;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 650;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+@media (min-width: 52rem) {
+  .pas {
+    align-items: center;
+    min-height: 24rem;
+  }
+  .pas-zdjecie {
+    right: max(0px, (100% - 90rem) / 2);
+    width: min(60%, 52rem);
+    height: 100%;
+    mask-image: linear-gradient(to right, transparent, #000 45%);
+  }
+  .pas-tekst { max-width: 13em; }
+}
+
+/* bardzo szeroki ekran: zdjęcie nie sięga krawędzi, więc wygasza się z obu stron */
+@media (min-width: 90.01rem) {
+  .pas-zdjecie { mask-image: linear-gradient(to right, transparent, #000 40%, #000 80%, transparent); }
+}
+
+/* zdjęcie w sekcji „tekst”: obok tekstu, na telefonie pod nim */
+.zdjecie { max-width: 24rem; margin: 2rem 0 0; }
+
+.zdjecie img {
+  display: block;
+  width: 100%;
+  border-radius: var(--promien);
+}
+
+.zdjecie figcaption {
+  margin-top: 0.6rem;
+  color: var(--szary);
+  font-size: 1rem;
+}
+
+@media (min-width: 52rem) {
+  .ze-zdjeciem .kontener {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    grid-template-rows: auto 1fr;
+    column-gap: 4rem;
+  }
+  .ze-zdjeciem .zdjecie {
+    grid-area: 1 / 2 / span 2;
+    margin: 0;
+  }
+}
+
 /* karty – liczbę kolumn (--kolumny) dobiera Sekcja.astro: 4 elementy → 4, 6 → 3 itd. */
 .karty {
   display: grid;

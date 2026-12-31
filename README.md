@@ -91,10 +91,11 @@ Tu zwykły tekst (Markdown): **pogrubienie**, *kursywa*, listy z myślnikami, [l
 |---|---|---|
 | `tytul` | tak | nagłówek sekcji. W układzie `start` to duży tytuł strony. |
 | `kolejnosc` | tak | liczba, sekcje idą rosnąco. Numeruj co 10, żeby łatwo coś wstawić. |
-| `uklad` | tak | `start`, `tekst`, `karty`, `ikony`, `kolumny`, `zestawienie`, `kroki`, `faq` albo `kontakt` |
+| `uklad` | tak | `start`, `tekst`, `pas`, `karty`, `ikony`, `kolumny`, `zestawienie`, `kroki`, `faq` albo `kontakt` |
 | `menu` | nie | jeśli jest, sekcja pojawia się w menu pod tą nazwą |
 | `kotwica` | nie | końcówka adresu (`#koszty`). Domyślnie powstaje z nazwy pliku bez numeru. |
 | `ukryj` | nie | `true` chowa sekcję (szkic, np. realizacje bez zdjęć) |
+| `zdjecie` | nie | zdjęcie obok tekstu (układ `tekst`) albo w tle (układ `pas`): `plik` (np. `../../assets/zdjecia/nazwa.jpg`), `alt` (co widać, wymagane) i opcjonalny `podpis`. Przykład: `src/content/mediacje/35-pas-zdjecie.md` |
 | `elementy` | nie | lista `tytul` + `opis`. W FAQ: `tytul` = pytanie, `opis` = odpowiedź. |
 
 **Układy:**
@@ -103,6 +104,7 @@ Tu zwykły tekst (Markdown): **pogrubienie**, *kursywa*, listy z myślnikami, [l
 |---|---|
 | `start` | ciemny baner na górze: sygnet (tylko technika), tytuł, tekst, przyciski „Zadzwoń” i „Napisz” |
 | `tekst` | sam tekst z pliku |
+| `pas` | ciemny pas ze zdjęciem w tle i jednym zdaniem z `tytul`, do rozbicia tekstu |
 | `karty` | tekst (opcjonalnie) i siatka kart z `elementy` |
 | `ikony` | nagłówek z lewej, z prawej lista z `elementy`. Każdy element może mieć `ikona`: `slonce`, `zasilanie`, `sterowanie`, `ogrzewanie`, `monitoring` |
 | `kolumny` | sam tekst z `elementy` w dwóch kolumnach, bez ramek |
